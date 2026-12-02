@@ -5,9 +5,10 @@ function Catalogo() {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
   useEffect(() => {
-    fetch('http://localhost:3000/api/productos')
+    fetch(`${API_URL}/api/productos`)
       .then((respuesta) => {
         if (!respuesta.ok) {
           throw new Error('Error al obtener los productos')
